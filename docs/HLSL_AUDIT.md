@@ -10,7 +10,7 @@ No source file was modified during the audit itself. This report was the only ar
 
 ---
 
-## 0. Summary
+## 0. Summary — as found in 0.2.1 (all resolved in 0.3.0)
 
 | # | Class | Finding |
 |---|---|---|
