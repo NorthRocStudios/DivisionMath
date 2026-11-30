@@ -1,5 +1,7 @@
 name: CI
 
+# A push to master, or a pull request targeting master, starts a run.
+# The Actions tab also has a "Run workflow" button (workflow_dispatch).
 on:
   push:
     branches: [ master ]
@@ -7,20 +9,19 @@ on:
     branches: [ master ]
   workflow_dispatch:
 
+# This workflow only reads the repository. Least privilege.
 permissions:
   contents: read
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
 
 jobs:
   test:
     name: test (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
+        # One job per entry: the same steps on Linux and on Windows.
         os: [ ubuntu-latest, windows-latest ]
 
     steps:
@@ -30,7 +31,12 @@ jobs:
       - name: Set up .NET
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: '10.0.x'
+          # Matches global.json, which is what actually selects the SDK.
+          dotnet-version: '11.0.x'
+
+      - name: Show SDK version
+        # Prints the SDK the commands below will really use.
+        run: dotnet --version
 
       - name: Restore
         run: dotnet restore DivisionMath.slnx
