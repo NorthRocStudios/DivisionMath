@@ -6,6 +6,8 @@
 
 **A cross-platform math library for CPU and GPU that uses the same code everywhere.**
 
+> **AI Disclaimer:** This project was generated with DeepSeek Harness V4.1 Flash. DivisionMath is developed by [NorthRoc Studios](https://northroc.org/about/), an AI computer graphics research studio. Development is human-directed and uses DeepSeek Harness for code generation and testing.
+
 DivisionMath is part of the [Division Engine](https://github.com/NorthRocStudios/DivisionEngine) ecosystem. It is built for a future library, [DivisionCompute](https://github.com/NorthRocStudios/DivisionCompute). Together, these two libraries will replace [ComputeSharp](https://github.com/Sergio0694/ComputeSharp) and enable cross-platform builds of Division Engine.
 
 Unlike ComputeSharp, DivisionMath is designed for 1:1 parity math operations on the CPU and GPU with DivisionCompute. Write your math once, run it on the CPU for tooling and gameplay, then run the same code on the GPU for compute workloads.
@@ -74,8 +76,3 @@ DivisionMath is part of the larger Division Engine toolchain. It is under active
 
 DivisionMath is licensed under the **MIT License**. See [LICENSE.txt](LICENSE.txt) for details.
 
-## Sponsor
-
-If DivisionMath is useful to you, consider supporting development:
-
-[![Sponsor](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?style=flat&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/Rex-J-W)
